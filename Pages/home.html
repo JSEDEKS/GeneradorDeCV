@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Generador de CV</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <style>
+    .section-title {
+      margin-top: 2rem;
+      font-weight: bold;
+    }
+    .cv-output {
+      margin-top: 2rem;
+      padding: 1rem;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      background-color: #f9f9f9;
+    }
+  </style>
+</head>
+<body class="container py-4">
+  <h1 class="mb-4">Formulario de Currículum Vitae</h1>
+  <form id="cvForm">
+    <!-- Información Personal -->
+    <h5 class="section-title">Información Personal</h5>
+    <div class="row">
+      <div class="col-md-4 mb-3"><input type="text" class="form-control" placeholder="Nombre" required name="nombre" /></div>
+      <div class="col-md-4 mb-3"><input type="text" class="form-control" placeholder="Título" required name="titulo" /></div>
+      <div class="col-md-4 mb-3"><input type="email" class="form-control" placeholder="Correo Electrónico" required name="email" /></div>
+      <div class="col-md-4 mb-3"><input type="text" class="form-control" placeholder="Teléfono" required name="telefono" /></div>
+      <div class="col-md-4 mb-3"><input type="date" class="form-control" required name="fechaNacimiento" /></div>
+      <div class="col-md-4 mb-3"><input type="url" class="form-control" placeholder="LinkedIn" required name="linkedin" /></div>
+    </div>
+
+    <!-- Opciones  -->
+    <div id="skillsSection" class="mb-3">
+      <h5 class="section-title">Habilidades <button type="button" class="btn btn-sm btn-success" onclick="addSkill()">+</button></h5>
+    </div>
+
+    <div id="softwareSection" class="mb-3">
+      <h5 class="section-title">Software <button type="button" class="btn btn-sm btn-success" onclick="addSoftware()">+</button></h5>
+    </div>
+
+    <div id="idiomasSection" class="mb-3">
+      <h5 class="section-title">Idiomas <button type="button" class="btn btn-sm btn-success" onclick="addIdioma()">+</button></h5>
+    </div>
+
+    <div class="mb-3">
+      <h5 class="section-title">Resumen Profesional</h5>
+      <textarea class="form-control" name="resumen" required></textarea>
+    </div>
+
+    <div id="experienciaSection" class="mb-3">
+      <h5 class="section-title">Experiencia Laboral <button type="button" class="btn btn-sm btn-success" onclick="addExperiencia()">+</button></h5>
+    </div>
+
+    <div id="educacionSection" class="mb-3">
+      <h5 class="section-title">Educación <button type="button" class="btn btn-sm btn-success" onclick="addEducacion()">+</button></h5>
+    </div>
+
+    <div id="certificacionesSection" class="mb-3">
+      <h5 class="section-title">Certificaciones <button type="button" class="btn btn-sm btn-success" onclick="addCertificacion()">+</button></h5>
+    </div>
+
+    <div class="d-flex gap-2">
+        <button type="submit" class="btn btn-primary">Generar CV</button>
+        <button type="button" class="btn btn-secondary" id="btnVolverArriba">Volver arriba</button>
+    </div>
+
+  </form>
+    
+
+  <div id="cvOutput" class="cv-output mt-4"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
